@@ -1,6 +1,15 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
+
+    public static int getInput() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter slot (1-9): ");
+        int slot = sc.nextInt();
+        return slot;
+    }
+
     public static void main(String[] args) {
 
         char[][] board = new char[3][3];
@@ -11,7 +20,6 @@ public class TicTacToe {
             }
         }
 
-        // toss
         Random rand = new Random();
         int toss = rand.nextInt(2);
 
@@ -38,5 +46,8 @@ public class TicTacToe {
             }
             System.out.println();
         }
+
+        int userSlot = getInput();
+        System.out.println("You selected: " + userSlot);
     }
 }
