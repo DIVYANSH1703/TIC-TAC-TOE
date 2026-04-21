@@ -10,6 +10,14 @@ public class TicTacToe {
         return slot;
     }
 
+    public static int getRow(int slot) {
+        return (slot - 1) / 3;
+    }
+
+    public static int getCol(int slot) {
+        return (slot - 1) % 3;
+    }
+
     public static void main(String[] args) {
 
         char[][] board = new char[3][3];
@@ -47,7 +55,11 @@ public class TicTacToe {
             System.out.println();
         }
 
-        int userSlot = getInput();
-        System.out.println("You selected: " + userSlot);
+        int slot = getInput();
+
+        int row = getRow(slot);
+        int col = getCol(slot);
+
+        System.out.println("Row: " + row + " Col: " + col);
     }
 }
